@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom QR Code Stylist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Custom QR Code Stylist</h1>
+            <p>Generate beautiful, customized QR codes with glass effect preview</p>
+        </header>
+
+        <main>
+            <div class="controls-section">
+                <div class="form-group">
+                    <label for="urlInput">URL to Encode:</label>
+                    <input 
+                        type="url" 
+                        id="urlInput" 
+                        placeholder="https://example.com" 
+                        value="https://github.com"
+                    >
+                </div>
+
+                <div class="customization-grid">
+                    <div class="form-group">
+                        <label for="dotColor">Dot Color:</label>
+                        <div class="color-picker-wrapper">
+                            <input 
+                                type="color" 
+                                id="dotColor" 
+                                value="#000000"
+                            >
+                            <span class="color-value" id="dotColorValue">#000000</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bgColor">Background Color:</label>
+                        <div class="color-picker-wrapper">
+                            <input 
+                                type="color" 
+                                id="bgColor" 
+                                value="#FFFFFF"
+                            >
+                            <span class="color-value" id="bgColorValue">#FFFFFF</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cornerRadius">Corner Roundness:</label>
+                        <div class="slider-wrapper">
+                            <input 
+                                type="range" 
+                                id="cornerRadius" 
+                                min="0" 
+                                max="50" 
+                                value="0"
+                                class="slider"
+                            >
+                            <span class="slider-value" id="cornerValue">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qrSize">QR Code Size:</label>
+                        <div class="slider-wrapper">
+                            <input 
+                                type="range" 
+                                id="qrSize" 
+                                min="150" 
+                                max="400" 
+                                value="250"
+                                class="slider"
+                            >
+                            <span class="slider-value" id="sizeValue">250px</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="downloadBtn" class="btn btn-primary">⬇️ Download QR Code</button>
+                    <button id="resetBtn" class="btn btn-secondary">🔄 Reset to Default</button>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <div class="preview-container">
+                    <h2>Standard Preview</h2>
+                    <div class="qr-preview" id="qrStandard">
+                        <div id="qrcode"></div>
+                    </div>
+                </div>
+
+                <div class="glass-effect-container">
+                    <h2>Glass Effect Preview</h2>
+                    <div class="glass-background" id="glassBackground">
+                        <div class="glass-card">
+                            <div class="glass-blur-layer"></div>
+                            <div id="qrGlass" class="glass-qr-code"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Created with ❤️ | Use this to create stylish QR codes for your projects</p>
+        </footer>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
